@@ -9115,16 +9115,16 @@
         },
         {
             "name": "laraveldaily/filacheck",
-            "version": "v1.2.2",
+            "version": "v1.2.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/LaravelDaily/FilaCheck.git",
-                "reference": "1bc30b774c03d205a6c3045bc235b6b4aa42e5db"
+                "reference": "a4b18b7079cecd3f81eb3ed66df6b2beeb77b1ce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/LaravelDaily/FilaCheck/zipball/1bc30b774c03d205a6c3045bc235b6b4aa42e5db",
-                "reference": "1bc30b774c03d205a6c3045bc235b6b4aa42e5db",
+                "url": "https://api.github.com/repos/LaravelDaily/FilaCheck/zipball/a4b18b7079cecd3f81eb3ed66df6b2beeb77b1ce",
+                "reference": "a4b18b7079cecd3f81eb3ed66df6b2beeb77b1ce",
                 "shasum": ""
             },
             "require": {
@@ -9135,8 +9135,9 @@
                 "symfony/process": "^6.0|^7.0|^8.0"
             },
             "require-dev": {
-                "orchestra/testbench": "^9.0|^10.0",
-                "pestphp/pest": "^3.0|^4.0"
+                "laravel/boost": "^2.5",
+                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "pestphp/pest": "^3.0|^4.0|^5.0"
             },
             "suggest": {
                 "laraveldaily/filacheck-pro": "Unlock performance rules, best practices checks, and more advanced static analysis"
@@ -9179,9 +9180,9 @@
             ],
             "support": {
                 "issues": "https://github.com/LaravelDaily/FilaCheck/issues",
-                "source": "https://github.com/LaravelDaily/FilaCheck/tree/v1.2.2"
+                "source": "https://github.com/LaravelDaily/FilaCheck/tree/v1.2.9"
             },
-            "time": "2026-05-27T11:37:33+00:00"
+            "time": "2026-12-11T10:48:27+00:00"
         },
         {
             "name": "laraveldaily/filacheck-pro",
@@ -11232,5 +11233,5 @@
         "php": "^8.3"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }

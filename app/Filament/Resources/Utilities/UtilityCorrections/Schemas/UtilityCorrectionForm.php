@@ -8,6 +8,7 @@ use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
 use App\Models\UtilityType;
 use Filament\Forms\Components\DatePicker;
+use Filament\Schemas\Components\Utilities\Set;
 
 class UtilityCorrectionForm
 {
@@ -23,7 +24,7 @@ class UtilityCorrectionForm
                     ->preload()
                     ->live()
                     ->afterStateUpdated(
-                        fn($state, callable $set) =>
+                        fn($state, Set $set) =>
                         $set('unit_display', UtilityType::find($state)?->unit ?? '')
                     ),
                 DatePicker::make('correction_date')

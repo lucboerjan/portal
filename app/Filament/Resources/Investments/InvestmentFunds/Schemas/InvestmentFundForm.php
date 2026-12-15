@@ -44,7 +44,7 @@ class InvestmentFundForm
                     ->options(FinRekening::all()->pluck('omschrijving', 'id')),
 
                 TextInput::make('berekend_saldo')
-                    ->label(fn(callable $get) => 'Laatst berekend saldo - ' . $get('rekening_naam'))
+                    ->label(fn(Get $get) => 'Laatst berekend saldo - ' . $get('rekening_naam'))
                     ->prefix('€')
                     ->disabled()
                     ->dehydrated(false),

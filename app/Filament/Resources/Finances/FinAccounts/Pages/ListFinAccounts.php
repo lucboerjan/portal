@@ -16,6 +16,7 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
+use Filament\Forms\Components\Radio;
 
 class ListFinAccounts extends ListRecords
 {
@@ -31,16 +32,22 @@ class ListFinAccounts extends ListRecords
                 ->icon(Heroicon::OutlinedBanknotes)
                 ->modalWidth(Width::FourExtraLarge)
                 ->modalSubmitAction(false)
-                ->fillForm(fn (): array => [
+                ->fillForm(fn(): array => [
                     'jaar' => FinTransactie::query()
                         ->selectRaw('MAX(YEAR(datum)) as jaar')
                         ->value('jaar') ?? now()->year,
-                    'vrijstelling' => 1050,
+                    'belastingplichtige' => 'couple',
+                    'vrijstelling' => $this->vrijstelling(
+                        FinTransactie::query()
+                            ->selectRaw('MAX(YEAR(datum)) as jaar')
+                            ->value('jaar') ?? now()->year
+                    ),
                 ])
                 ->schema([
-                    Grid::make(2)->schema([
+                    Grid::make(3)->schema([
                         Select::make('jaar')
                             ->label('Aangiftejaar')
+                            ->live()
                             ->options(
                                 FinTransactie::query()
                                     ->selectRaw('YEAR(datum) as jaar')
@@ -49,14 +56,42 @@ class ListFinAccounts extends ListRecords
                                     ->pluck('jaar', 'jaar')
                                     ->toArray()
                             )
-                            ->live()
+                            ->afterStateUpdated(
+                                fn($state, callable $set, Get $get) =>
+                                $set(
+                                    'vrijstelling',
+                                    $this->vrijstelling(
+                                        (int) $state,
+                                        $get('belastingplichtige') ?? 'couple'
+                                    )
+                                )
+                            )
                             ->required(),
+
+                        Radio::make('belastingplichtige')
+                            ->label('Type')
+                            ->options([
+                                'single' => 'Alleenstaande',
+                                'couple' => 'Koppel',
+                            ])
+                            ->default('couple')
+                            ->live()
+                            ->afterStateUpdated(
+                                fn($state, callable $set, Get $get) =>
+                                $set(
+                                    'vrijstelling',
+                                    $this->vrijstelling(
+                                        (int) $get('jaar'),
+                                        $state
+                                    )
+                                )
+                            ),
 
                         TextInput::make('vrijstelling')
                             ->label('Vrijstelling')
                             ->numeric()
                             ->prefix('€')
-                            ->live(),
+                            ->readOnly(),
                     ]),
 
                     TextEntry::make('overzicht')
@@ -78,20 +113,20 @@ class ListFinAccounts extends ListRecords
                             }
 
                             return $regels
-                                ->map(fn ($regel) => e($regel->rekening?->omschrijving)
+                                ->map(fn($regel) => e($regel->rekening?->omschrijving)
                                     . ' : ' . $this->euro($regel->totaal))
                                 ->implode('<br>');
                         }),
 
                     TextEntry::make('totaal')
                         ->label('Totaal ontvangen intresten')
-                        ->state(fn (Get $get): string => $this->euro(
+                        ->state(fn(Get $get): string => $this->euro(
                             $get('jaar') ? $this->totaal((int) $get('jaar')) : 0
                         )),
 
                     TextEntry::make('belastbaar')
                         ->label('Bedrag voor aangifte')
-                        ->state(fn (Get $get): string => $this->euro(
+                        ->state(fn(Get $get): string => $this->euro(
                             $get('jaar') ? $this->belastbaar((int) $get('jaar'), $get('vrijstelling')) : 0
                         )),
 
@@ -106,7 +141,7 @@ class ListFinAccounts extends ListRecords
 
                             return $belastbaar > 0
                                 ? '⚠ Op basis van de geregistreerde netto intresten lijkt '
-                                    . $this->euro($belastbaar) . ' belastbaar.'
+                                . $this->euro($belastbaar) . ' belastbaar.'
                                 : '✅ De ontvangen intresten vallen binnen de opgegeven vrijstelling.';
                         }),
                 ]),
@@ -115,8 +150,8 @@ class ListFinAccounts extends ListRecords
 
     protected function intrestQuery(int $jaar): Builder
     {
-        $van = Carbon::create($jaar , 1, 15)->startOfDay();
-        $tot = Carbon::create($jaar+1, 1, 14)->endOfDay();
+        $van = Carbon::create($jaar, 1, 15)->startOfDay();
+        $tot = Carbon::create($jaar + 1, 1, 14)->endOfDay();
 
         return FinTransactie::query()
             ->where('omschrijving', 'Intresten')
@@ -136,5 +171,15 @@ class ListFinAccounts extends ListRecords
     protected function euro(float|int|string|null $bedrag): string
     {
         return '€ ' . number_format((float) $bedrag, 2, ',', '.');
+    }
+
+    protected function vrijstelling(
+        int $jaar,
+        string $type = 'couple'
+    ): float {
+        return config(
+            "fiscal.interest_exemption.$jaar.$type",
+            2040
+        );
     }
 }

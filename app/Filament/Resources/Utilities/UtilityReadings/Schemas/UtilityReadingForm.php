@@ -28,7 +28,7 @@ class UtilityReadingForm
                     ->preload()
                     ->live()
                     ->afterStateUpdated(
-                        fn($state, callable $set) =>
+                        fn($state, Set $set) =>
                         $set('unit_display', UtilityType::find($state)?->unit ?? '')
                     ),
                 DatePicker::make('reading_date')
