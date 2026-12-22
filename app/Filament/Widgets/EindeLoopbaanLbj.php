@@ -73,7 +73,7 @@ class EindeLoopbaanLbj extends Widget
 
             $message = ($isWerkdag == true) ? ' is een werkdag' : ' is GEEN werkdag';
 
-            Log::info($currentDate->format('Y-m-d') . $message);
+            //Log::info($currentDate->format('Y-m-d') . $message);
             $currentDate->addDay();
         }
         // Trek geplande verlofdagen per jaar af

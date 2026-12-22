@@ -46,11 +46,11 @@ class FinControleWidget extends StatsOverviewWidget
         Log::info('Transacties zonder categorie: ' . $transactiesZonderCategorie);
 
         $verwacht = $eindeVorigeMaand + $transactiesNormaal + $transactiesTransfer + $transactiesZonderCategorie;
-        Log::info('Vorige maand: ' . $vorigeMaand);
+/*         Log::info('Vorige maand: ' . $vorigeMaand);
         Log::info('Einde vorige maand: ' . $eindeVorigeMaand);
         Log::info('Transacties normaal: ' . $transactiesNormaal);
         Log::info('Verwacht: ' . $verwacht);
-        Log::info('Actuele stand: ' . $actueleStand);
+        Log::info('Actuele stand: ' . $actueleStand); */
 
         $verschil1   = $actueleStand - $verwacht;
         $controle1Ok = abs($verschil1) < 0.01;

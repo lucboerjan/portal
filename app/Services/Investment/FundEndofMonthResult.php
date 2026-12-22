@@ -24,12 +24,12 @@ class FundEndofMonthResult
         // Valideer waarden
         $huidigeWaarde = $fund->huidigeWaarde;
         $rekeningStand = $rekening->saldo;
-
+        /* 
         Log::info("Verwerken fonds: {$fund->naam}", [
             'huidigeWaarde' => $huidigeWaarde,
             'rekeningStand' => $rekeningStand,
             'rekening_id'   => $rekening->id,
-        ]);
+        ]); */
 
         if (is_null($huidigeWaarde) || is_null($rekeningStand)) {
             Log::warning("Ontbrekende waarden voor fonds: {$fund->naam}", [
@@ -54,29 +54,29 @@ class FundEndofMonthResult
                     'bedrag' => $aangroeiBedrag,
                 ]
             );
-        
 
-        Log::info("Transactie verwerkt voor {$fund->naam}", [
+
+            /*Log::info("Transactie verwerkt voor {$fund->naam}", [
             'transactie_id' => $transactie->id,
             'aangroeiBedrag' => $aangroeiBedrag,
             'datum' => $datum,
-        ]);
+        ]); */
 
-        
 
-        // Transactiecategorie aanmaken of bijwerken
-        FinTransactieCategorie::updateOrCreate(
-            [
-                'transactie_id' => $transactie->id,
-            ],
-            [
-                'datum'       => $datum,
-                'categorie_id' => 16,
-                'bedrag'      => $aangroeiBedrag,
-            ]
-        );
 
-        Log::info("Klaar met verwerken fonds: {$fund->naam}");
+            // Transactiecategorie aanmaken of bijwerken
+            FinTransactieCategorie::updateOrCreate(
+                [
+                    'transactie_id' => $transactie->id,
+                ],
+                [
+                    'datum'       => $datum,
+                    'categorie_id' => 16,
+                    'bedrag'      => $aangroeiBedrag,
+                ]
+            );
+
+            //Log::info("Klaar met verwerken fonds: {$fund->naam}");
         }
     }
 }
