@@ -44,7 +44,7 @@ class FundPriceScraper
                     'dagkoers' => $bestaand->dagkoers,
                 ];
             }
-            Log::channel('financial')->info("Bestaande koers gevonden, [{$fund->naam} => {$koers} EUR op {$datum}] ");
+            //Log::channel('financial')->info("Bestaande koers gevonden, [{$fund->naam} => {$koers} EUR op {$datum}] ");
             return [
                 'status'   => 'ongewijzigd',
                 'datum'    => $datum,
